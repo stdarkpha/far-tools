@@ -1,0 +1,4 @@
+singleton Navigation 1.0 Navigation.qml
+singleton Theme 1.0 Theme.qml
+singleton Neat 1.0 Neat.qml
+singleton Swap 1.0 Swap.qml

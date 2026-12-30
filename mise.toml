@@ -1,0 +1,27 @@
+[env]
+# qtbridge needs `qmake`; Arch only puts `qmake6` on PATH.
+_.path = ["/usr/lib/qt6/bin"]
+
+[tasks.dev]
+description = "Run native Qt app (debug, QML hot reload: edit src/qml and save)"
+dir = "{{config_root}}"
+run = "sh scripts/with-layer.sh cargo run --"
+
+[tasks.lumen]
+description = "Install the Lumen quick wheel shortcut (--remove to uninstall)"
+dir = "{{config_root}}"
+run = "python3 scripts/lumen.py"
+
+[tasks.design]
+description = "Open Neat preview in Qt Creator with the design-only QML imports"
+dir = "{{config_root}}"
+run = '''
+export QML_IMPORT_PATH="$PWD/mocks:$(qtpaths6 --query QT_INSTALL_QML)"
+export QT_QUICK_CONTROLS_STYLE=Material
+exec qtcreator -load QmlDesigner -project "$PWD/FarToolsPreview.qmlproject" "$PWD/mocks/NeatPreview.ui.qml"
+'''
+
+[tasks.build]
+description = "Build native Qt app (release, QML embedded)"
+dir = "{{config_root}}"
+run = "cargo build --release"

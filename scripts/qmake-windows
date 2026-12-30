@@ -1,0 +1,16 @@
+#!/bin/sh
+# Cross-build `qmake -query`: Windows headers/libs, host moc/rcc (same Qt version).
+# Called with an empty environment, so only shell builtins and absolute paths.
+qt="${0%/*}/../target/qt-windows"
+case "$2" in
+    QT_VERSION) exec /usr/bin/qmake6 -query QT_VERSION ;;
+    # Searched first for tools: finds the qtpaths symlink to this script, not moc/rcc.
+    QT_HOST_LIBEXECS/get) echo "${0%/*}" ;;
+    QT_HOST_*) exec /usr/bin/qmake6 -query "$2" ;;
+    QT_INSTALL_PREFIX) echo "$qt" ;;
+    QT_INSTALL_HEADERS) echo "$qt/include" ;;
+    QT_INSTALL_LIBS) echo "$qt/lib" ;;
+    QT_INSTALL_BINS | QT_INSTALL_LIBEXECS) echo "$qt/bin" ;;
+    QT_INSTALL_PLUGINS) echo "$qt/plugins" ;;
+    QT_INSTALL_QML) echo "$qt/qml" ;;
+esac
