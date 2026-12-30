@@ -25,7 +25,7 @@ cat > "$tools/fartools.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=FarTools
-Comment=Seven file tools
+Comment=Many file tools, one shortcut
 Exec=fartools
 Icon=fartools
 Categories=Utility;FileTools;

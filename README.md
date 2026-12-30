@@ -4,7 +4,7 @@
 
 # FarTools
 
-**Organize a download folder, compare two drives, or find the photos taking up the most space.** FarTools brings seven local file tools and a live system dashboard into one desktop app, built with Rust and Qt Quick.
+**Organize a download folder, compare two drives, or find the photos taking up the most space.** FarTools brings many local file tools and a live system dashboard into one desktop app, built with Rust and Qt Quick.
 
 [Tools](#tools) · [Quick wheel](#quick-wheel) · [Themes](#dashboard-and-themes) · [Install](#install) · [File manager integration](#file-manager-integration) · [Troubleshooting](#troubleshooting)
 
@@ -12,7 +12,7 @@
 
 ## Tools
 
-Seven tools, each working on local files. The pictures are frames from the product video, using demo files.
+Each tool works on local files. The pictures are frames from the product video, using demo files.
 
 | [Neat](#neat-file-organizer) | [Sync](#sync-folder-synchronizer) | [Hunt](#hunt-duplicate-finder) | [Alter](#alter-bulk-rename) | [Space](#space-disk-analyzer) | [Dice](#dice-random-picker) | [Swap](#swap-file-converter) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -80,11 +80,11 @@ Drag a file in and the wheel shows the formats it can become. Drop it on one. Th
 
 ## Quick wheel
 
-<img src="docs/screens/wheel.jpg" width="100%" alt="The FarTools quick wheel showing seven tools and Neat's two actions">
+<img src="docs/screens/wheel.jpg" width="100%" alt="The FarTools quick wheel showing the tools and Neat's two actions">
 
 Press <kbd>Alt</kbd> + <kbd>&#96;</kbd> (backtick) to reach the tools without opening each page. It also opens from **Quick wheel** in the system tray.
 
-- **With nothing selected** it shows all seven tools and accepts dropped files.
+- **With nothing selected** it shows all tools and accepts dropped files.
 - **With a selection** it shows only the tools that fit. Neat grouping and Swap conversions run straight from the wheel. The other actions open the tool with your selection already loaded.
 
 | Input | Result |
@@ -239,7 +239,7 @@ cat > ~/.local/share/applications/fartools.desktop <<EOF
 [Desktop Entry]
 Type=Application
 Name=FarTools
-Comment=Seven file tools
+Comment=Many file tools, one shortcut
 Exec=$HOME/.local/bin/fartools
 Icon=$HOME/.local/share/fartools/icon.png
 Categories=Utility;FileTools;
