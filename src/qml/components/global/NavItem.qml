@@ -12,6 +12,15 @@ ItemDelegate {
 
     Material.foreground: highlighted ? Theme.primaryContainerText : Theme.surfaceText
 
+    // Material's disabled text is already translucent, too faint for thin labels.
+    opacity: enabled ? 1 : 0.6
+    Binding {
+        target: entry.contentItem
+        property: "color"
+        value: Theme.surfaceVariantText
+        when: !entry.enabled
+    }
+
     background: RoundedState {
         control: entry
         radius: Theme.pill(height)

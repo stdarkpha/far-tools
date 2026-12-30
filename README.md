@@ -85,7 +85,7 @@ Drag a file in and the wheel shows the formats it can become. Drop it on one. Th
 Press <kbd>Alt</kbd> + <kbd>&#96;</kbd> (backtick) to reach the tools without opening each page. It also opens from **Quick wheel** in the system tray.
 
 - **With nothing selected** it shows all tools and accepts dropped files.
-- **With a selection** it shows only the tools that fit. Neat grouping and Swap conversions run straight from the wheel. The other actions open the tool with your selection already loaded.
+- **With a selection** it shows only the tools that fit. Neat grouping and Swap conversions run without opening the app. Neat first asks whether to copy or move the files; tick **Don't ask again** to remember the answer, and change it later in **Settings > Quick Wheel**. The other actions open the tool with your selection already loaded.
 
 | Input | Result |
 | --- | --- |

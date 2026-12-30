@@ -95,6 +95,7 @@ Select local files or folders in the active Lumen tab and press Alt + backtick. 
 - [x] Windows Swap: use the native PDF renderer instead of pdftoppm. Verified both JPG and PNG via Explorer on a two-page PDF without Poppler; page order, colors and dimensions matched.
 
 - [x] Remove the Neat method picker and dispatch grouping on a worker, without overwrites.
+- [x] Ask Copy or Move over the wheel before Neat groups a selection, with "Don't ask again" (reset in Settings > Quick Wheel).
 - [x] Start single and batch Swap conversions without opening the app or a confirmation dialog.
 - [x] Windows Explorer: category and extension each copied two selected PNGs, excluding the sibling. FarTools stayed minimized.
 - [x] Windows Explorer: two PNGs to JPG and a single PNG to WebP, no confirmation or window restore. Verified the unselected PNG was unchanged and removed the temporary VM files.

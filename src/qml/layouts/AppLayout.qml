@@ -108,7 +108,6 @@ SplitView {
                             text: destination.modelData.label
                             // Entries without a page are planned for a later milestone.
                             enabled: !!destination.modelData.page
-                            opacity: enabled ? 1 : 0.4
                             spacing: 12
                             icon.source: "../assets/icons/" + destination.modelData.icon + ".svg"
                             icon.width: 20

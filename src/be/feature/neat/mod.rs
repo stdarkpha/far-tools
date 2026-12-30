@@ -157,6 +157,7 @@ struct QuickGroup {
     layout: Layout,
     categories: std::collections::HashMap<String, String>,
     fallback: String,
+    moving: bool,
 }
 
 fn group_selection(request: QuickGroup) -> io::Result<serde_json::Value> {
@@ -201,7 +202,7 @@ fn group_selection(request: QuickGroup) -> io::Result<serde_json::Value> {
                 return Err(io::Error::other("Source changed or missing"));
             }
             let dst = destination(root, &request.layout, &src, category)?;
-            transfer(&src, &dst, false)
+            transfer(&src, &dst, request.moving)
         });
         match result {
             Ok(()) => done += 1,
@@ -211,7 +212,7 @@ fn group_selection(request: QuickGroup) -> io::Result<serde_json::Value> {
             }
         }
     }
-    Ok(json!({"done":done,"total":total,"skipped":skipped,"error":error}))
+    Ok(json!({"done":done,"total":total,"skipped":skipped,"moving":request.moving,"error":error}))
 }
 
 #[derive(Default)]
@@ -303,6 +304,7 @@ mod tests {
             expect,
             categories: [("txt".into(), "Document".into())].into(),
             fallback: "Others".into(),
+            moving: false,
         };
         let selected = || request(Layout::Category, vec![listed(&a), listed(&b)]);
         assert_eq!(group_selection(selected()).unwrap()["done"], 2);
@@ -318,6 +320,18 @@ mod tests {
         );
         assert_eq!(fs::read(dir.0.join(".txt/one.TXT")).unwrap(), b"one");
         assert!(!other.join(".png").exists());
+        // Moving never replaces a file: a collision keeps the original in place.
+        let mut moving = selected();
+        moving.moving = true;
+        assert_eq!(group_selection(moving).unwrap()["skipped"], 2);
+        assert_eq!(fs::read(&a).unwrap(), b"one");
+        fs::remove_file(other.join("Others/two.png")).unwrap();
+        let mut moving = request(Layout::Category, vec![listed(&b)]);
+        moving.moving = true;
+        assert_eq!(group_selection(moving).unwrap()["done"], 1);
+        assert!(!b.exists());
+        assert_eq!(fs::read(other.join("Others/two.png")).unwrap(), b"two");
+        fs::write(&b, b"two").unwrap();
         let stale = selected();
         fs::remove_file(&b).unwrap();
         assert_eq!(group_selection(stale).unwrap()["stale"], true);

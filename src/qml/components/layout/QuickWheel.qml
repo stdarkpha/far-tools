@@ -67,12 +67,22 @@ Window {
     }
     signal launch(var intent)
     property var pending: null
-    function run(index) {
+    property bool choosing: false // the Copy or Move dialog covers the wheel
+    function run(index, method) {
         if (pending || !feature)
             return;
+        if (feature === "neat" && !singleFile && selection.count) {
+            method = method ?? Neat.settings.wheelMethod;
+            if (method !== "copy" && method !== "move") {
+                choosing = true;
+                methodDialog.choose(index);
+                return;
+            }
+        }
         pending = {
             feature: singleFile ? "swap" : feature,
-            action: singleFile ? feature : feature === "swap" ? targets[index] : feature === "neat" ? ["category", "extension"][index] : index
+            action: singleFile ? feature : feature === "swap" ? targets[index] : feature === "neat" ? ["category", "extension"][index] : index,
+            moving: method === "move"
         };
         if (!QuickTools.verify(selection.id))
             present({kind: "error", ext: "", error: qsTr("Selection queue is busy. Try again.")});
@@ -94,6 +104,8 @@ Window {
     }
     function present(input) {
         pending = null;
+        choosing = false;
+        methodDialog.close();
         hoverDelay.stop();
         pinned = false;
         current = 0;
@@ -117,7 +129,7 @@ Window {
             (slices.itemAt(i) as Global.RadialSlice)?.replay();
     }
     function rotateBy(delta) {
-        if (items.length < 2)
+        if (items.length < 2 || choosing)
             return;
         pinned = false;
         engaged = true;
@@ -183,6 +195,13 @@ Window {
     Item {
         id: stage
         anchors.fill: parent
+        opacity: popup.choosing ? 0 : 1
+        visible: opacity > 0
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 200
+            }
+        }
         NumberAnimation {
             id: reveal
             target: hub
@@ -483,5 +502,26 @@ Window {
                 event.accept(Qt.CopyAction);
             }
         }
+    }
+    // The overlay is click-through outside its hit areas; a modal takes all of it.
+    Item {
+        objectName: "wheelHitArea"
+        anchors.fill: parent
+        visible: popup.choosing
+    }
+    GroupMethodDialog {
+        id: methodDialog
+        // The frameless fallback is a small window: dimming it would draw a box.
+        dim: popup.layerSurface
+        anchors.centerIn: undefined
+        margins: 16
+        x: dial.x + dial.center - width / 2
+        y: dial.y + dial.center - height / 2
+        count: popup.selection.count
+        folders: popup.selection.kind !== "files"
+        onChosen: (index, method) => popup.run(index, method)
+        // Every way of dismissing it; after Copy or Move the wheel closes instead.
+        onClosed: if (!popup.pending)
+            popup.choosing = false
     }
 }

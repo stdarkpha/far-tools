@@ -5,6 +5,10 @@ import fartools
 
 QtObject {
     id: neat
+    readonly property Settings settings: Settings {
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/FarTools/neat.ini"
+        property string wheelMethod: "ask" // ask | copy | move
+    }
     readonly property ListModel presets: ListModel {
         Component.onCompleted: {
             append({

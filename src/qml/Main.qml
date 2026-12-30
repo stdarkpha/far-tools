@@ -150,7 +150,7 @@ ApplicationWindow {
                 win.notify("Neat", qsTr("Selection changed. Select the items again."));
                 return;
             }
-            let message = result.total === undefined ? "" : qsTr("Files copied: %1 of %2.").arg(result.done).arg(result.total);
+            let message = result.total === undefined ? "" : (result.moving ? qsTr("Files moved: %1 of %2.") : qsTr("Files copied: %1 of %2.")).arg(result.done).arg(result.total);
             if (result.skipped)
                 message += " " + qsTr("Existing files skipped: %1.").arg(result.skipped);
             win.notify("Neat", result.error ? message + " " + result.error : message);
@@ -189,7 +189,8 @@ ApplicationWindow {
                     expect: intent.expect,
                     layout: intent.action,
                     categories: Neat.categoryNames(),
-                    fallback: qsTr("Others")
+                    fallback: qsTr("Others"),
+                    moving: intent.moving
                 }));
                 return;
             }

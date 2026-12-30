@@ -2,3 +2,6 @@ Material Symbols Rounded by Google, via Iconify. Adapted for Qt tinting and loca
 https://github.com/google/material-design-icons
 https://github.com/iconify/icon-sets/blob/master/json/material-symbols.json
 Licensed under Apache 2.0 (LICENSE-Apache-2.0.txt).
+
+github.svg and facebook.svg from Simple Icons 15.0.0, CC0 1.0. The marks remain trademarks of their owners.
+https://github.com/simple-icons/simple-icons

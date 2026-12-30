@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import "../../composables"
 import "../global" as Global
 
-// ponytail: controls are UI only; defaults mirror QuickWheel.qml. Wire up after design review.
+// ponytail: only Neat grouping is real; the other controls are UI only and mirror QuickWheel.qml. Wire up after design review.
 ColumnLayout {
     spacing: 0
 
@@ -21,6 +21,31 @@ ColumnLayout {
                 text: qsTr("Change")
                 icon.source: "../../assets/icons/pencil.svg"
             }
+        }
+    }
+    SettingRow {
+        title: qsTr("Neat grouping")
+        hint: qsTr("What happens to files grouped from the wheel.")
+        Segmented {
+            id: method
+            readonly property var values: ["ask", "copy", "move"]
+            Layout.fillWidth: true
+            model: [
+                {
+                    text: qsTr("Ask every time")
+                },
+                {
+                    text: qsTr("Copy")
+                },
+                {
+                    text: qsTr("Move")
+                }
+            ]
+            // Follows "Don't ask again" in the wheel, even while this tab is open.
+            Binding on current {
+                value: Math.max(0, method.values.indexOf(Neat.settings.wheelMethod))
+            }
+            onCurrentChanged: Neat.settings.wheelMethod = values[current]
         }
     }
     SliderRow {

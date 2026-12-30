@@ -85,13 +85,9 @@ Pane {
                     Layout.fillWidth: true
                     visible: bar.current === 2
                 }
-                Label {
+                AboutTab {
                     Layout.fillWidth: true
-                    Layout.topMargin: 48
                     visible: bar.current === 3
-                    horizontalAlignment: Text.AlignHCenter
-                    text: qsTr("Nothing here yet")
-                    color: Theme.surfaceVariantText
                 }
             }
             NumberAnimation {
